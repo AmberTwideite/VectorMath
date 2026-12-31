@@ -1,5 +1,6 @@
 import math
 
+from collections.abc import Sequence
 from traceback import print_exception
 
 def add(vec3one, vec3two):
@@ -35,14 +36,12 @@ def magnitude(vec3):
 
 def normalize(vec3):
 	'''Normalize, and return, a vector'''
-	result = []
-	length = None
-	for component in vec3:
-		if length is None:
-			# Read the first component before magnitude consumes a one-shot iterator.
-			length = magnitude(vec3)
-		result.append(round(component / length, 5))
-	return result
+	if isinstance(vec3, Sequence):
+		vecmag = magnitude(vec3)
+		return [round(i/vecmag,5) for i in vec3]
+
+	# Keep the original evaluation order for one-shot iterables.
+	return [round(i/magnitude(vec3),5) for i in vec3]
 
 def dot(vec3one, vec3two):
 	'''Return the dot product of two vectors'''
