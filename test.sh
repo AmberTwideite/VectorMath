@@ -1,4 +1,6 @@
 #!/bin/bash
+set -e
 
-pip install -r requirements.txt
-python -m vecthree/tests
+CDPATH= cd -- "$(dirname -- "$0")"
+python -m pip install -r requirements.txt
+exec python -m pytest "$@"
