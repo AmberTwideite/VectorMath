@@ -35,7 +35,14 @@ def magnitude(vec3):
 
 def normalize(vec3):
 	'''Normalize, and return, a vector'''
-	return [round(i/magnitude(vec3),5) for i in vec3]
+	result = []
+	length = None
+	for component in vec3:
+		if length is None:
+			# Read the first component before magnitude consumes a one-shot iterator.
+			length = magnitude(vec3)
+		result.append(round(component / length, 5))
+	return result
 
 def dot(vec3one, vec3two):
 	'''Return the dot product of two vectors'''
